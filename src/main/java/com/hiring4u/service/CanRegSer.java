@@ -4,6 +4,7 @@ import com.hiring4u.dto.CanRegDTO;
 import com.hiring4u.entity.CanEntity;
 import com.hiring4u.repository.RegistrationRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -16,7 +17,7 @@ public class CanRegSer {
 
 
 
-    public String processRegistration(CanRegDTO dto) {
+    public ResponseEntity<String> processRegistration(CanRegDTO dto) {
        CanEntity entity = new CanEntity();
        entity.setRole(Role.CANDIDATE);
        entity.setEmail(dto.getEmail());
@@ -28,6 +29,6 @@ public class CanRegSer {
 
        registrationRepository.save(entity);
 
-       return "success";
+       return ResponseEntity.ok("Account Created Successfully");
     }
 }

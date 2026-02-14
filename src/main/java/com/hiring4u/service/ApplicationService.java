@@ -3,6 +3,8 @@ import com.hiring4u.dto.ApplicationDTO;
 import com.hiring4u.entity.ApplicationEntity;
 import com.hiring4u.repository.ApplicationRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
@@ -17,10 +19,10 @@ public class ApplicationService {
         return Repository.findByJobId(jobId);
     }
 
-    public String apply(ApplicationDTO dto){
+    public ResponseEntity<String> apply(ApplicationDTO dto){
 
         if(Repository.existsByCandidateIdAndJobId(dto.getCandidateId(), dto.getJobId())) {
-            return "Already Applied!";
+            return ResponseEntity.status(HttpStatus.CONFLICT).build();
         }
         ApplicationEntity application = new ApplicationEntity();
         application.setCandidateId(dto.getCandidateId());
@@ -29,6 +31,6 @@ public class ApplicationService {
 
         Repository.save(application);
 
-        return "Applied";
+        return ResponseEntity.ok("Job Applied Successfully");
     }
 }

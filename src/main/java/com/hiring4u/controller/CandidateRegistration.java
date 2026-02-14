@@ -2,6 +2,7 @@ package com.hiring4u.controller;
 import com.hiring4u.dto.CanRegDTO;
 import com.hiring4u.service.CanRegSer;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -16,7 +17,7 @@ public class CandidateRegistration {
     }
 
     @PostMapping("/registered")
-    public String CanRegister(@RequestBody CanRegDTO dto){
+    public ResponseEntity<String> CanRegister(@RequestBody CanRegDTO dto){
         return candidateService.processRegistration(dto);
 
     }

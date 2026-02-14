@@ -4,8 +4,8 @@ import com.hiring4u.dto.RecruiterDTO;
 import com.hiring4u.entity.RecEntity;
 import com.hiring4u.repository.RecruitorsRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
-import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 
@@ -16,7 +16,7 @@ public class RecRegSer {
     @Autowired
     private BCryptPasswordEncoder encoder;
 
-    public String processRegistration(RecruiterDTO dto) {
+    public ResponseEntity<String> processRegistration(RecruiterDTO dto) {
         RecEntity entity = new RecEntity();
 
         entity.setRole(Role.RECRUITER);
@@ -30,6 +30,6 @@ public class RecRegSer {
 
         repository.save(entity);
 
-        return "success";
+        return ResponseEntity.ok("Company Registered Successfully");
     }
 }

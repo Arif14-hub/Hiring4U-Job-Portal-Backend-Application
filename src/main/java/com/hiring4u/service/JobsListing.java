@@ -5,6 +5,7 @@ import com.hiring4u.entity.RecEntity;
 import com.hiring4u.repository.JobsRepository;
 import com.hiring4u.repository.RecruitorsRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
@@ -19,7 +20,7 @@ public class JobsListing {
         @Autowired
         private RecruitorsRepository recruitersRepository;
 
-        public String processjoblisting(JobsListingDTO dto){
+        public ResponseEntity<String> processjoblisting(JobsListingDTO dto){
 
             JobsEntity entity = new JobsEntity();
 
@@ -44,7 +45,7 @@ public class JobsListing {
 
             repository.save(entity);
 
-            return "success";
+            return ResponseEntity.ok("Job Posted Successfully");
         }
 
     public List<JobsEntity> getAllJobs() {

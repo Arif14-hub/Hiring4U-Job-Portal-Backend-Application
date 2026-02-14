@@ -4,6 +4,7 @@ import com.hiring4u.entity.JobsEntity;
 import com.hiring4u.service.ApplicationService;
 import com.hiring4u.service.JobsListing;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
@@ -23,7 +24,7 @@ public class CandidateController {
     }
 
     @PostMapping("/apply")
-    public String apply(@RequestBody ApplicationDTO dto) {
+    public ResponseEntity<String> apply(@RequestBody ApplicationDTO dto) {
         return applicationService.apply(dto);
 
     }

@@ -144,7 +144,7 @@ Use:
 
 ## 👨‍💻 Author
 
-Mohammad Arif  
+Md Arif  
 Electronics & Communication Engineer  
 Java Backend Developer  
 

@@ -11,16 +11,9 @@ public class CandidateRegistration {
     @Autowired
     private CanRegSer candidateService;
 
-    @GetMapping("/reg")
-    public String registration() {
-        return "reg.html";
-    }
-
     @PostMapping("/registered")
-    public ResponseEntity<String> CanRegister(@RequestBody CanRegDTO dto){
+    public String CanRegister(@RequestBody CanRegDTO dto){
         return candidateService.processRegistration(dto);
 
     }
-
-
 }

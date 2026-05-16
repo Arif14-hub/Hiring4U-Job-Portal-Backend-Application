@@ -1,15 +1,15 @@
 package com.hiring4u.security;
-
 import com.hiring4u.entity.CanEntity;
 import com.hiring4u.entity.RecEntity;
 import com.hiring4u.repository.RegistrationRepository;
 import com.hiring4u.repository.RecruitorsRepository;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
+
+
 
 import java.util.Optional;
 

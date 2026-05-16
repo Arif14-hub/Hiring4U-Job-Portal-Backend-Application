@@ -15,6 +15,16 @@ public class SecurityConfig {
                 .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth -> auth
 
+                        // ✅ Allow static files
+                        .requestMatchers(
+                                "/",
+                                "/register.html",
+                                "/login.html",
+                                "/css/**",
+                                "/js/**",
+                                "/static/**"
+                        ).permitAll()
+
                         // 🔓 Public endpoints FIRST
                         .requestMatchers("/can/**").permitAll()
                         .requestMatchers("/rec/**").permitAll()
@@ -26,7 +36,14 @@ public class SecurityConfig {
 
                         .anyRequest().authenticated()
                 )
-                .httpBasic(Customizer.withDefaults());
+                
+                .formLogin(form -> form
+                        .loginPage("/login.html")
+                        .loginProcessingUrl("/login")
+                        .defaultSuccessUrl("/candidate/home", true)
+                        .permitAll()
+                )
+                .logout(logout -> logout.permitAll());
 
         return http.build();
     }

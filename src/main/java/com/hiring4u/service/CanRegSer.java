@@ -17,7 +17,7 @@ public class CanRegSer {
 
 
 
-    public ResponseEntity<String> processRegistration(CanRegDTO dto) {
+    public String processRegistration(CanRegDTO dto) {
        CanEntity entity = new CanEntity();
        entity.setRole(Role.CANDIDATE);
        entity.setEmail(dto.getEmail());
@@ -29,6 +29,6 @@ public class CanRegSer {
 
        registrationRepository.save(entity);
 
-       return ResponseEntity.ok("Account Created Successfully");
+       return "Success";
     }
 }

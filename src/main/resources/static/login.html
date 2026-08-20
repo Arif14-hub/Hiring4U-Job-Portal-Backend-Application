@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Hiring4U</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600&family=Inter:wght@700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="assets/jobentry/css/bootstrap.min.css" rel="stylesheet">
+    <link href="assets/jobentry/css/style.css" rel="stylesheet">
+    <link href="assets/jobentry/css/auth.css" rel="stylesheet">
+</head>
+<body class="auth-page">
+<nav class="auth-nav d-flex align-items-center">
+    <div class="container d-flex align-items-center justify-content-between">
+        <a class="auth-brand" href="/">Hiring4U</a>
+        <a class="auth-back" href="/"><i class="fa fa-arrow-left me-2"></i>Back to jobs</a>
+    </div>
+</nav>
+<main class="auth-layout">
+    <section class="auth-showcase">
+        <div class="auth-showcase-content">
+            <div class="auth-kicker">Your career, organised</div>
+            <h1>Good opportunities deserve a good start.</h1>
+            <p>Return to the roles you saved, follow your applications, and make the next move with confidence.</p>
+            <div class="auth-proof"><i class="fa fa-shield-alt"></i><span>Your account is protected with encrypted credentials.</span></div>
+        </div>
+    </section>
+    <section class="auth-form-panel">
+        <div class="auth-card">
+            <p class="auth-eyebrow">Welcome back</p>
+            <h2>Sign in to Hiring4U</h2>
+            <p class="auth-copy">Use the email address and password you registered with.</p>
+            <form action="/login" method="post">
+                <div class="mb-3">
+                    <label for="username" class="form-label">Email address</label>
+                    <div class="auth-input"><i class="fa fa-envelope"></i><input id="username" name="username" type="email" class="form-control" placeholder="you@example.com" autocomplete="email" required autofocus></div>
+                </div>
+                <div class="mb-2">
+                    <label for="password" class="form-label">Password</label>
+                    <div class="auth-input"><i class="fa fa-lock"></i><input id="password" name="password" type="password" class="form-control" placeholder="Enter your password" autocomplete="current-password" required><button class="password-toggle" type="button" aria-label="Show password" data-password-toggle="password"><i class="fa fa-eye"></i></button></div>
+                </div>
+                <div class="d-flex justify-content-end mb-4"><a class="auth-small-link" href="/forgot-password.html">Forgot password?</a></div>
+                <button class="btn btn-primary auth-submit w-100" type="submit">Sign in <i class="fa fa-arrow-right ms-2"></i></button>
+            </form>
+            <p id="login-feedback" class="auth-feedback error" role="alert"></p>
+            <div class="auth-divider"><span>New to Hiring4U?</span></div>
+            <p class="auth-footer">Create a candidate or recruiter account <a href="/signup.html">Register</a></p>
+        </div>
+    </section>
+</main>
+<script src="assets/jobentry/js/auth.js"></script>
+<script>
+    const loginParams = new URLSearchParams(window.location.search);
+    if (loginParams.has('error')) {
+        const feedback = document.getElementById('login-feedback');
+        feedback.textContent = 'That email or password is not correct. Please try again.';
+        feedback.classList.add('show');
+    }
+    if (loginParams.has('registered')) {
+        const feedback = document.getElementById('login-feedback');
+        feedback.textContent = 'Your account is ready. Sign in to continue.';
+        feedback.className = 'auth-feedback success show';
+    }
+    if (loginParams.has('password')) {
+        const feedback = document.getElementById('login-feedback');
+        feedback.textContent = 'Your password was updated. Sign in with your new password.';
+        feedback.className = 'auth-feedback success show';
+    }
+</script>
+</body>
+</html>

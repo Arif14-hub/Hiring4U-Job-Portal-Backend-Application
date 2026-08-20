@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create an account | Hiring4U</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600&family=Inter:wght@700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="assets/jobentry/css/bootstrap.min.css" rel="stylesheet">
+    <link href="assets/jobentry/css/style.css" rel="stylesheet">
+    <link href="assets/jobentry/css/auth.css" rel="stylesheet">
+</head>
+<body class="auth-page">
+<nav class="auth-nav d-flex align-items-center">
+    <div class="container d-flex align-items-center justify-content-between">
+        <a class="auth-brand" href="/">Hiring4U</a>
+        <a class="auth-back" href="/login.html">Already registered? Log in <i class="fa fa-arrow-right ms-2"></i></a>
+    </div>
+</nav>
+<main class="auth-layout">
+    <section class="auth-showcase">
+        <div class="auth-showcase-content">
+            <div class="auth-kicker">The right fit starts here</div>
+            <h1>Make your next step count.</h1>
+            <p>Whether you are discovering a role or growing a team, set up your Hiring4U account in a few moments.</p>
+            <div class="auth-proof"><i class="fa fa-briefcase"></i><span>One space for better candidates and better opportunities.</span></div>
+        </div>
+    </section>
+    <section class="auth-form-panel">
+        <div class="auth-card">
+            <p class="auth-eyebrow">Create your account</p>
+            <h2>Let’s get started</h2>
+            <p class="auth-copy">Choose the account that fits you. Required details are marked by the form.</p>
+            <form id="signup-form" novalidate>
+                <div class="account-choice" role="radiogroup" aria-label="Account type">
+                    <div><input id="candidate-role" name="account-role" type="radio" value="candidate" checked><label for="candidate-role"><i class="fa fa-user"></i><strong>I’m a candidate</strong><small>Find, save and apply for jobs.</small></label></div>
+                    <div><input id="recruiter-role" name="account-role" type="radio" value="recruiter"><label for="recruiter-role"><i class="fa fa-building"></i><strong>I’m a recruiter</strong><small>Post roles and meet great talent.</small></label></div>
+                </div>
+
+                <div class="role-fields" data-role="candidate">
+                    <div class="mb-3"><label for="full-name" class="form-label">Full name</label><div class="auth-input"><i class="fa fa-user"></i><input id="full-name" class="form-control" placeholder="Your full name" autocomplete="name" required></div></div>
+                    <div class="row g-3"><div class="col-md-6"><label for="phone-number" class="form-label">Phone number <span class="optional">optional</span></label><input id="phone-number" type="tel" class="form-control" placeholder="+91 98765 43210" autocomplete="tel"></div><div class="col-md-6"><label for="candidate-location" class="form-label">Location <span class="optional">optional</span></label><input id="candidate-location" class="form-control" placeholder="Pune, India"></div></div>
+                    <div class="mt-3"><label for="dob" class="form-label">Date of birth <span class="optional">optional</span></label><input id="dob" type="date" class="form-control"></div>
+                    <div class="mt-3"><label for="candidate-resume" class="form-label">Resume</label><input id="candidate-resume" name="resume" type="file" class="form-control" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" required><div class="form-text">Required for candidate accounts. PDF, DOC, or DOCX; maximum 5 MB.</div></div>
+                </div>
+
+                <div class="role-fields" data-role="recruiter" hidden>
+                    <div class="mb-3"><label for="company-name" class="form-label">Company name</label><div class="auth-input"><i class="fa fa-building"></i><input id="company-name" class="form-control" placeholder="Your company" autocomplete="organization"></div></div>
+                    <div class="row g-3"><div class="col-md-6"><label for="hr-name" class="form-label">Contact name <span class="optional">optional</span></label><input id="hr-name" class="form-control" placeholder="Name"></div><div class="col-md-6"><label for="hr-phone" class="form-label">Contact phone <span class="optional">optional</span></label><input id="hr-phone" type="tel" class="form-control" placeholder="Phone" autocomplete="tel"></div></div>
+                    <div class="row g-3 mt-0"><div class="col-md-6"><label for="hr-location" class="form-label">Company location <span class="optional">optional</span></label><input id="hr-location" class="form-control" placeholder="Bengaluru, India"></div><div class="col-md-6"><label for="weblink" class="form-label">Website <span class="optional">optional</span></label><input id="weblink" type="url" class="form-control" placeholder="https://company.com"></div></div>
+                </div>
+
+                <div class="mt-3"><label for="email" class="form-label">Email address</label><div class="auth-input"><i class="fa fa-envelope"></i><input id="email" type="email" class="form-control" placeholder="you@example.com" autocomplete="email" required></div></div>
+                <div class="row g-3 mt-0"><div class="col-md-6"><label for="new-password" class="form-label">Password</label><div class="auth-input"><i class="fa fa-lock"></i><input id="new-password" type="password" class="form-control" placeholder="8+ characters" autocomplete="new-password" minlength="8" required><button class="password-toggle" type="button" aria-label="Show password" data-password-toggle="new-password"><i class="fa fa-eye"></i></button></div></div><div class="col-md-6"><label for="confirm-password" class="form-label">Confirm password</label><div class="auth-input"><i class="fa fa-lock"></i><input id="confirm-password" type="password" class="form-control" placeholder="Repeat password" autocomplete="new-password" minlength="8" required><button class="password-toggle" type="button" aria-label="Show password" data-password-toggle="confirm-password"><i class="fa fa-eye"></i></button></div></div></div>
+                <button id="signup-button" class="btn btn-primary auth-submit w-100 mt-4" type="submit">Create account <i class="fa fa-arrow-right ms-2"></i></button>
+            </form>
+            <p id="signup-feedback" class="auth-feedback" role="alert"></p>
+            <p class="auth-footer">Already have an account? <a href="/login.html">Log in</a> · <a href="/forgot-password.html">Forgot password?</a></p>
+        </div>
+    </section>
+</main>
+<script src="assets/jobentry/js/auth.js"></script>
+<script src="assets/jobentry/js/signup.js"></script>
+</body>
+</html>

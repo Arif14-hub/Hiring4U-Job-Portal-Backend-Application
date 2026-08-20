@@ -30,6 +30,17 @@ public class RecEntity {
     private String weblink;
     private String HrLocation;
 
+    private String industry;
+
+    private String companySize;
+
+    private String companyAddress;
+
+    @Column(length = 3000)
+    private String companyDescription;
+
+    private String linkedInUrl;
+
 
     public long getId() {
         return id;
@@ -94,5 +105,45 @@ public class RecEntity {
 
     public void setEmail(String email) {
         this.email = email;
+    }
+
+    public String getIndustry() {
+        return industry;
+    }
+
+    public void setIndustry(String industry) {
+        this.industry = industry;
+    }
+
+    public String getCompanySize() {
+        return companySize;
+    }
+
+    public void setCompanySize(String companySize) {
+        this.companySize = companySize;
+    }
+
+    public String getCompanyAddress() {
+        return companyAddress;
+    }
+
+    public void setCompanyAddress(String companyAddress) {
+        this.companyAddress = companyAddress;
+    }
+
+    public String getCompanyDescription() {
+        return companyDescription;
+    }
+
+    public void setCompanyDescription(String companyDescription) {
+        this.companyDescription = companyDescription;
+    }
+
+    public String getLinkedInUrl() {
+        return linkedInUrl;
+    }
+
+    public void setLinkedInUrl(String linkedInUrl) {
+        this.linkedInUrl = linkedInUrl;
     }
 }

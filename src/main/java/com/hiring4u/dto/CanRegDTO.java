@@ -1,13 +1,19 @@
 package com.hiring4u.dto;
-import jakarta.persistence.Column;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 
 public class CanRegDTO {
 
-    @Column(unique = true)
+    @Email(message = "Enter a valid email address")
+    @NotBlank(message = "Email is required")
     private String email;
 
+    @NotBlank(message = "Full name is required")
     private String fullName;
 
+    @NotBlank(message = "Password is required")
+    @Size(min = 8, message = "Password must contain at least 8 characters")
     private String password;
 
 

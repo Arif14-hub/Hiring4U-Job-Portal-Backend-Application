@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post a job | Hiring4U</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&family=Inter:wght@700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="assets/jobentry/css/bootstrap.min.css" rel="stylesheet">
+    <link href="assets/jobentry/css/style.css" rel="stylesheet">
+    <link href="assets/jobentry/css/auth.css" rel="stylesheet">
+    <link href="assets/jobentry/css/post-job.css" rel="stylesheet">
+</head>
+<body class="post-job-page">
+<nav class="post-job-nav">
+    <div class="container d-flex align-items-center justify-content-between">
+        <a class="auth-brand" href="/">Hiring4U</a>
+        <div class="d-flex align-items-center gap-3"><a class="post-job-back" href="/"><i class="fa fa-arrow-left me-2"></i>Back to home</a><span id="recruiter-avatar" class="recruiter-avatar"></span></div>
+    </div>
+</nav>
+<main>
+    <section class="post-job-hero">
+        <div class="container">
+            <p class="post-job-eyebrow">Recruiter workspace</p>
+            <div class="row align-items-end g-3">
+                <div class="col-lg-8"><h1>Find the person who moves your team forward.</h1><p>Create a clear job post and connect with candidates looking for their next great opportunity.</p></div>
+                <div class="col-lg-4 text-lg-end"><span id="recruiter-name" class="recruiter-welcome">Loading your recruiter profile…</span></div>
+            </div>
+        </div>
+    </section>
+    <section class="container post-job-content">
+        <div class="row g-4 g-xl-5">
+            <div class="col-lg-8">
+                <form id="post-job-form" class="post-job-card" novalidate>
+                    <div class="post-job-card-heading"><span class="form-step">01</span><div><h2>Describe the opportunity</h2><p>These details are displayed to candidates in your job listing.</p></div></div>
+                    <div class="mb-4"><label for="title" class="form-label">Job title</label><div class="post-job-input"><i class="fa fa-briefcase"></i><input id="title" type="text" class="form-control" placeholder="e.g. Java Software Engineer" maxlength="120" required></div></div>
+                    <div class="row g-3"><div class="col-md-7"><label for="location" class="form-label">Job location</label><div class="post-job-input"><i class="fa fa-map-marker-alt"></i><input id="location" type="text" class="form-control" placeholder="e.g. Pune, India" maxlength="120" required></div></div><div class="col-md-5"><label for="salary" class="form-label">Annual salary</label><div class="post-job-input"><i class="fa fa-rupee-sign"></i><input id="salary" type="number" class="form-control" placeholder="e.g. 900000" min="0" step="0.01" required></div></div></div>
+                    <div class="mt-4"><label for="requireskills" class="form-label">Required skills</label><textarea id="requireskills" class="form-control" rows="3" placeholder="e.g. Java, Spring Boot, AWS, REST APIs" maxlength="800" required></textarea><p class="field-help">Separate key skills with commas so candidates can understand the fit quickly.</p></div>
+                    <div class="mt-4"><label for="description" class="form-label">Job description</label><textarea id="description" class="form-control" rows="8" placeholder="Share the role, team, responsibilities and what success looks like." maxlength="6000" required></textarea><p class="field-help">Include the most important responsibilities, qualifications and benefits.</p></div>
+                    <div class="row align-items-end g-3 mt-1"><div class="col-md-5"><label for="posted-date" class="form-label">Posted date</label><div class="post-job-input"><i class="fa fa-calendar-alt"></i><input id="posted-date" type="date" class="form-control" required></div></div><div class="col-md-7"><button id="post-job-button" class="btn btn-primary post-job-submit w-100" type="submit">Publish job post <i class="fa fa-arrow-right ms-2"></i></button></div></div>
+                    <p id="post-job-feedback" class="post-job-feedback" role="alert"></p>
+                </form>
+            </div>
+            <aside class="col-lg-4">
+                <div class="post-job-aside"><span class="aside-icon"><i class="fa fa-check"></i></span><h2>A stronger job post</h2><p>Clear, focused information helps the right candidates find you faster.</p><ul><li><i class="fa fa-check-circle"></i> Use a specific job title</li><li><i class="fa fa-check-circle"></i> List the skills that matter most</li><li><i class="fa fa-check-circle"></i> Explain the impact of the role</li><li><i class="fa fa-check-circle"></i> Add a transparent salary range</li></ul></div>
+                <div class="post-job-note"><i class="fa fa-lock"></i><span>Only recruiter accounts can publish jobs. Your post is saved through the secured Hiring4U API.</span></div>
+            </aside>
+        </div>
+    </section>
+</main>
+<script src="assets/jobentry/js/post-job.js"></script>
+</body>
+</html>

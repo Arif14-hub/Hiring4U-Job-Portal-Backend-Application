@@ -1,14 +1,33 @@
 package com.hiring4u.dto;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.PositiveOrZero;
+
 import java.time.LocalDate;
 
 
 public class JobsListingDTO {
 
+    @NotBlank(message = "Job title is required")
     private String title;
+
+    @NotBlank(message = "Job description is required")
     private String description;
+
+    @NotBlank(message = "Required skills are required")
     private String requireskills;
+
+    @PositiveOrZero(message = "Salary must be zero or greater")
     private double salary;
+
+    @NotBlank(message = "Job location is required")
     private String location;
+
+    private Double latitude;
+
+    private Double longitude;
+
+    @NotNull(message = "Posted date is required")
     private LocalDate postedDate;
 
 
@@ -50,6 +69,22 @@ public class JobsListingDTO {
 
     public void setLocation(String location) {
         this.location = location;
+    }
+
+    public Double getLatitude() {
+        return latitude;
+    }
+
+    public void setLatitude(Double latitude) {
+        this.latitude = latitude;
+    }
+
+    public Double getLongitude() {
+        return longitude;
+    }
+
+    public void setLongitude(Double longitude) {
+        this.longitude = longitude;
     }
 
     public LocalDate getPostedDate() {

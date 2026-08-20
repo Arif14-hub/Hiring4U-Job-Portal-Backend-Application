@@ -1,6 +1,7 @@
 package com.hiring4u.controller;
 import com.hiring4u.dto.RecruiterDTO;
 import com.hiring4u.service.RecRegSer;
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -8,16 +9,14 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/rec")
 public class RecruiterRegistration {
 
-    private RecRegSer recruitorservice;
+    private final RecRegSer recruitorservice;
 
-    @GetMapping("/reg")
-    public   String registration() {
-        return "reg.html";
+    public RecruiterRegistration(RecRegSer recruitorservice) {
+        this.recruitorservice = recruitorservice;
     }
 
-
     @PostMapping("/registered")
-    public  ResponseEntity<String> RecruiterReg(@RequestBody RecruiterDTO dto){
+    public ResponseEntity<String> RecruiterReg(@Valid @RequestBody RecruiterDTO dto){
         return recruitorservice.processRegistration(dto);
     }
 }

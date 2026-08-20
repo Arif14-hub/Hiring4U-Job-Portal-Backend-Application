@@ -28,6 +28,8 @@ public class JobsEntity {
     private String requireskills;
     private double salary;
     private String location;
+    private Double latitude;
+    private Double longitude;
     private LocalDate postedDate;
 
 
@@ -78,6 +80,22 @@ public class JobsEntity {
 
     public void setLocation(String location) {
         this.location = location;
+    }
+
+    public Double getLatitude() {
+        return latitude;
+    }
+
+    public void setLatitude(Double latitude) {
+        this.latitude = latitude;
+    }
+
+    public Double getLongitude() {
+        return longitude;
+    }
+
+    public void setLongitude(Double longitude) {
+        this.longitude = longitude;
     }
 
     public LocalDate getPostedDate() {
